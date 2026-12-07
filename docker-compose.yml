@@ -1,0 +1,24 @@
+# Vaultwarden en Synology - solo red local
+# Proyecto de Container Manager: nombre "vaultwarden", ruta /docker/vaultwarden
+# Cambia IP_DEL_NAS por la IP fija de la NAS.
+# ADMIN_TOKEN: pega el token generado como se explica en el README (paso 4), con cada $ escrito doble ($$).
+# La primera vez deja SIGNUPS_ALLOWED en "true" para crear la cuenta principal
+# y despues cambialo a "false" (Detener -> Editar YAML -> Guardar -> Construir).
+services:
+  vaultwarden:
+    image: vaultwarden/server:latest
+    container_name: vaultwarden
+    restart: unless-stopped
+    environment:
+      DOMAIN: "https://IP_DEL_NAS:8443"
+      ROCKET_TLS: '{certs="/ssl/vault.crt",key="/ssl/vault.key"}'
+      SIGNUPS_ALLOWED: "true"
+      INVITATIONS_ALLOWED: "false"
+      SHOW_PASSWORD_HINT: "false"
+      ADMIN_TOKEN: 'PEGAR_AQUI_EL_TOKEN_CON_$$_DOBLES'
+      TZ: "Europe/Madrid"
+    volumes:
+      - ./data:/data
+      - ./certs:/ssl:ro
+    ports:
+      - "8443:80"
